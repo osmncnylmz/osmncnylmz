@@ -5,7 +5,7 @@
   <br>
   Flutter &nbsp;·&nbsp; React &amp; TypeScript &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; PostgreSQL
   <br>
-  <sub>Antalya, Türkiye &nbsp;·&nbsp; UTC+3</sub>
+  <sub>Türkiye &nbsp;·&nbsp; UTC+3</sub>
 </p>
 
 I build products end to end — the mobile app, the web client, the service behind them, and the schema underneath — and I keep going into the part of the stack most people route around: the database. On the client that means Flutter and React with the interaction details taken seriously; underneath it means PostgreSQL that enforces its own rules with constraints and triggers, and query plans read closely enough that a speed-up is a measured number.
