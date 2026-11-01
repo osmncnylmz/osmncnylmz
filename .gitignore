@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Render çıktıları Git'e girmez; yalnızca örnek test videosu hariç.
+out/*
+!out/test.mp4
