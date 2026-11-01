@@ -26,9 +26,9 @@ export const Hud = () => {
   const {fps} = useVideoConfig();
   const s = (sec: number) => sec * fps;
 
-  const banked = interpolate(frame, [s(17), s(19)], [0, 60000], clamp);
+  const banked = interpolate(frame, [s(19.5), s(21.5)], [0, 60000], clamp);
   const cash = 10_000_000 - banked;
-  const suspicion = interpolate(frame, [s(14), s(14.7), s(21), s(21.7)], [0, 40, 40, 75], clamp);
+  const suspicion = interpolate(frame, [s(16.6), s(17.3), s(22.8), s(23.5)], [0, 40, 40, 75], clamp);
 
   return (
     <div
@@ -39,7 +39,7 @@ export const Hud = () => {
         right: 60,
         display: 'flex',
         gap: 14,
-        opacity: interpolate(frame, [s(0.3), s(0.6), s(25.3), s(25.6)], [0, 1, 1, 0], clamp),
+        opacity: interpolate(frame, [s(0.3), s(0.6), s(27.8), s(28.1)], [0, 1, 1, 0], clamp),
       }}
     >
       <Stat label="NAKİT" value={tl(cash)} color={colors.white} />

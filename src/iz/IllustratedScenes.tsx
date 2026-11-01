@@ -4,7 +4,7 @@ import {colors, fonts} from '../theme';
 import {clamp, out, pop} from './anim';
 import {BankCounter, BankInteriorBg, DayStreetBg, NightStreetBg, OfficeBg, RoomBg} from './art/Backgrounds';
 import {Character} from './art/Character';
-import {Banknote, DuffelBag} from './art/Props';
+import {Banknote, DuffelBag, Showroom} from './art/Props';
 import {Caption} from './Caption';
 import {Shade, Stage} from './Stage';
 
@@ -122,9 +122,27 @@ const BigTitle = ({children}: {readonly children: string}) => {
   );
 };
 
+// Kırmızı-mavi polis ışığı: ekran kenarlarında dönüşümlü yanıp söner.
+const PoliceLights = () => {
+  const frame = useCurrentFrame();
+  const red = Math.floor(frame / 6) % 2 === 0;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        background: red
+          ? 'radial-gradient(circle at 0% 70%, rgba(255,40,60,0.55), transparent 55%)'
+          : 'radial-gradient(circle at 100% 70%, rgba(40,110,255,0.55), transparent 55%)',
+      }}
+    />
+  );
+};
+
 const TitleSceneInner = ({label, small, big}: {readonly label: string; readonly small: string; readonly big: string}) => (
   <>
     <TitleArt />
+    <PoliceLights />
     <Shade bottom={false} />
     <div style={labelStyle}>{label}</div>
     <div style={{position: 'absolute', top: 340, left: 60, right: 60, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
@@ -179,8 +197,8 @@ const BillsSceneInner = ({label, first, second}: {readonly label: string; readon
   <>
     <MoneyRain />
     <div style={labelStyle}>{label}</div>
-    <Caption text={first} from={0.05} to={1.5} top={1290} size={68} />
-    <Caption text={second} from={1.9} to={3.1} top={1490} size={68} />
+    <Caption text={first} from={0.05} to={0.9} top={1290} size={68} />
+    <Caption text={second} from={1.0} to={2.2} top={1490} size={68} />
   </>
 );
 
@@ -212,7 +230,7 @@ const LiftSceneInner = ({tag, caption}: {readonly tag: string; readonly caption:
   <>
     <LiftArt tag={tag} />
     <Shade top={false} />
-    <Caption text={caption} from={0.45} to={1.9} top={1600} size={70} />
+    <Caption text={caption} from={0.05} to={2.2} top={1600} size={70} />
   </>
 );
 
@@ -226,7 +244,38 @@ export const IlluLift = Interactive.create({
   },
 });
 
-// ---------------------------------------------------------------- 5 · Banka gişesi
+// ---------------------------------------------------------------- 5 · Galeri: harcamaya çalışmak
+const ShowroomArt = () => {
+  const frame = useCurrentFrame();
+  return (
+    <Stage zoom={interpolate(frame, [0, 100], [1, 1.06], clamp)}>
+      <DayStreetBg scroll={0} />
+      <Showroom x={540} y={1330} />
+      <Character x={250} y={1660} scale={0.8} mood={frame < 40 ? 'smirk' : 'worried'} backpack />
+    </Stage>
+  );
+};
+
+const ShowroomSceneInner = ({label, caption}: {readonly label: string; readonly caption: string}) => (
+  <>
+    <ShowroomArt />
+    <Shade bottom={false} />
+    <div style={labelStyle}>{label}</div>
+    <Caption text={caption} from={0.05} to={2.6} top={1600} size={70} />
+  </>
+);
+
+export const IlluShowroom = Interactive.create({
+  Component: ShowroomSceneInner,
+  layout: 'absolute-fill',
+  schema: {
+    ...Interactive.backgroundSchema,
+    label: {type: 'string', default: '', description: 'Etiket'},
+    caption: {type: 'string', default: '', description: 'Altyazı'},
+  },
+});
+
+// ---------------------------------------------------------------- 6 · Banka gişesi
 const TellerArt = () => (
   <Stage>
     <BankInteriorBg />
