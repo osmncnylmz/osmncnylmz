@@ -6,10 +6,11 @@ import {colors, fonts} from '../theme';
 type Props = {
   readonly line1: string;
   readonly line2: string;
+  readonly punchSize?: number;
 };
 
 // 0–2 sn: Kanca. Beklentiyi kıran iki satır: önce tanıdık fikir, sonra tokat gibi ikinci satır.
-const Punch = ({children}: {readonly children: string}) => {
+const Punch = ({children, size}: {readonly children: string; readonly size: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const start = 0.55 * fps;
@@ -18,8 +19,10 @@ const Punch = ({children}: {readonly children: string}) => {
       style={{
         fontFamily: fonts.display,
         fontWeight: 900,
-        fontSize: 150,
-        lineHeight: 1,
+        fontSize: size,
+        lineHeight: 1.05,
+        maxWidth: '100%',
+        boxSizing: 'border-box',
         letterSpacing: '-0.04em',
         color: colors.ink,
         background: colors.red,
@@ -44,17 +47,17 @@ const Punch = ({children}: {readonly children: string}) => {
   );
 };
 
-const HookSceneInner = ({line1, line2}: Props) => (
+const HookSceneInner = ({line1, line2, punchSize = 130}: Props) => (
   <>
     <Glow from={colors.red} to={colors.violet} />
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 60, padding: '0 90px'}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 60, padding: '0 90px', width: '100%', boxSizing: 'border-box'}}>
       <Headline
         name="Kanca 1"
-        style={{fontFamily: fonts.display, fontWeight: 900, fontSize: 128, color: colors.white, textAlign: 'center'}}
+        style={{fontFamily: fonts.display, fontWeight: 900, fontSize: 120, color: colors.white, textAlign: 'center', width: '100%'}}
       >
         {line1}
       </Headline>
-      <Punch>{line2}</Punch>
+      <Punch size={punchSize}>{line2}</Punch>
     </div>
   </>
 );
@@ -66,5 +69,6 @@ export const HookScene = Interactive.create({
     ...Interactive.backgroundSchema,
     line1: {type: 'string', default: '', description: 'Kanca 1. satır'},
     line2: {type: 'string', default: '', description: 'Kanca 2. satır (vurgu)'},
+    punchSize: {type: 'number', default: 130, min: 60, step: 2, description: 'Vurgu boyutu', hiddenFromList: false},
   },
 });

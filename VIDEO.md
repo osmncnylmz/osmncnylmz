@@ -45,3 +45,14 @@ Kullanıcı adını `FollowScene`'deki `handle` / `initials` prop'larından değ
 ```bash
 npx remotion render SosyalMuhendislik out/sosyal-muhendislik.mp4
 ```
+
+## ParaIzi (30 sn, "Para İz Bırakır · Bölüm 1")
+
+`src/iz/ParaIziReel.tsx`: ikinci şahıs kanca, üstte sürekli `NAKİT / BANKADA / ŞÜPHE` göstergesi (`src/iz/Hud.tsx`),
+Problem 1 (ağırlık) → Problem 2 (banka sorusu, MASAK'a şüpheli işlem bildirimi) → parçalama → durum kartı →
+"Bölüm 2 yarın" + SAKLA/HARCA yorum çağrısı + takip.
+HUD değerleri saniyeye göre `Hud.tsx` içinde; sahne sürelerini değiştirirseniz orayı da güncelleyin.
+
+```bash
+npx remotion render ParaIzi out/para-izi.mp4
+```
