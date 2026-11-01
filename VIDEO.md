@@ -48,10 +48,18 @@ npx remotion render SosyalMuhendislik out/sosyal-muhendislik.mp4
 
 ## ParaIzi (30 sn, "Para İz Bırakır · Bölüm 1")
 
-`src/iz/ParaIziReel.tsx`: ikinci şahıs kanca, üstte sürekli `NAKİT / BANKADA / ŞÜPHE` göstergesi (`src/iz/Hud.tsx`),
-Problem 1 (ağırlık) → Problem 2 (banka sorusu, MASAK'a şüpheli işlem bildirimi) → parçalama → durum kartı →
-"Bölüm 2 yarın" + SAKLA/HARCA yorum çağrısı + takip.
-HUD değerleri saniyeye göre `Hud.tsx` içinde; sahne sürelerini değiştirirseniz orayı da güncelleyin.
+Çizimli, animasyonlu hikâye reel'i. Tüm çizimler SVG olarak kodla üretilir (`src/iz/art/`):
+
+| Dosya | İçerik |
+| --- | --- |
+| `art/Character.tsx` | Bereli karakter: yürüme döngüsü, göz kırpma, ifadeler (`neutral/worried/strain/shock/smirk/angry`), kol pozları, ter damlası, sırt çantası, arkadan görünüm. Aynı bileşen gişe görevlisi ve analist olarak da kullanılır (`hat="none"`, `glasses`, `tie`, `mustache`). |
+| `art/Backgrounds.tsx` | Gece oda, gece sokak (paralaks + neon), gündüz sokak (paralaks), banka gişesi, analist ofisi |
+| `art/Props.tsx` | Stilize 200 ₺ banknot, para dolu spor çanta, neon tabela |
+| `IllustratedScenes.tsx` | 10 sahne ve metinleri (prop'lar Studio'dan düzenlenebilir) |
+| `Caption.tsx` | Kelime kelime beliren, son kelimesi vurgulu altyazı |
+| `Hud.tsx` | Üstte sürekli `NAKİT / BANKADA / ŞÜPHE` göstergesi (saniyeye bağlı) |
+
+Metinler `src/iz/ParaIziReel.tsx` içinde. Sahne sürelerini değiştirirseniz `Hud.tsx`'teki saniyeleri de güncelleyin.
 
 ```bash
 npx remotion render ParaIzi out/para-izi.mp4
