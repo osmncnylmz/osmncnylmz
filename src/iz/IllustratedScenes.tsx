@@ -39,7 +39,7 @@ const HookArt = () => {
 const Punch = ({children}: {readonly children: string}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const start = 0.55 * fps;
+  const start = 1.45 * fps; // seslendirmede "Ama harcayamazsın" anı
   return (
     <div
       style={{
@@ -113,8 +113,8 @@ const BigTitle = ({children}: {readonly children: string}) => {
         color: colors.red,
         textAlign: 'center',
         textShadow: `0 0 60px ${colors.red}`,
-        opacity: interpolate(frame, [10, 14], [0, 1], clamp),
-        scale: interpolate(frame, [10, 22], [1.6, 1], out),
+        opacity: interpolate(frame, [40, 44], [0, 1], clamp),
+        scale: interpolate(frame, [40, 52], [1.6, 1], out),
       }}
     >
       {children}
@@ -128,7 +128,7 @@ const TitleSceneInner = ({label, small, big}: {readonly label: string; readonly 
     <Shade bottom={false} />
     <div style={labelStyle}>{label}</div>
     <div style={{position: 'absolute', top: 340, left: 60, right: 60, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
-      <Headline name="Küçük başlık" style={{fontFamily: fonts.display, fontWeight: 900, fontSize: 120, color: colors.white, textAlign: 'center'}}>
+      <Headline name="Küçük başlık" delay={0.4} style={{fontFamily: fonts.display, fontWeight: 900, fontSize: 120, color: colors.white, textAlign: 'center'}}>
         {small}
       </Headline>
       <BigTitle>{big}</BigTitle>
@@ -179,8 +179,8 @@ const BillsSceneInner = ({label, first, second}: {readonly label: string; readon
   <>
     <MoneyRain />
     <div style={labelStyle}>{label}</div>
-    <Caption text={first} from={0.1} to={0.9} top={1290} size={68} />
-    <Caption text={second} from={1.4} to={2.4} top={1490} size={68} />
+    <Caption text={first} from={0.05} to={1.5} top={1290} size={68} />
+    <Caption text={second} from={1.9} to={3.1} top={1490} size={68} />
   </>
 );
 
@@ -212,7 +212,7 @@ const LiftSceneInner = ({tag, caption}: {readonly tag: string; readonly caption:
   <>
     <LiftArt tag={tag} />
     <Shade top={false} />
-    <Caption text={caption} from={0.1} to={1.4} top={1600} size={70} />
+    <Caption text={caption} from={0.45} to={1.9} top={1600} size={70} />
   </>
 );
 
@@ -265,7 +265,7 @@ const TellerSceneInner = ({label, who, question, caption}: {readonly label: stri
     <TellerArt />
     <div style={labelStyle}>{label}</div>
     <SpeechBubble who={who}>{question}</SpeechBubble>
-    <Caption text={caption} from={0.05} to={0.6} top={1480} />
+    <Caption text={caption} from={0.05} to={0.7} top={1480} />
   </>
 );
 
@@ -326,7 +326,7 @@ const StampSceneInner = ({formTitle, stamp, caption}: {readonly formTitle: strin
   <>
     <StampArt formTitle={formTitle} stamp={stamp} />
     <Flash />
-    <Caption text={caption} from={1.1} to={2.3} top={1520} />
+    <Caption text={caption} from={0.05} to={2.2} top={1520} />
   </>
 );
 
@@ -383,7 +383,7 @@ const WalkSceneInner = ({caption}: {readonly caption: string}) => (
   <>
     <WalkArt />
     <DayBadge />
-    <Caption text={caption} from={0.1} to={1.3} top={560} />
+    <Caption text={caption} from={0.05} to={2.1} top={560} />
   </>
 );
 
@@ -444,8 +444,8 @@ const PatternLabel = ({children}: {readonly children: string}) => {
         color: colors.red,
         WebkitTextStroke: '16px #15151C',
         paintOrder: 'stroke fill',
-        opacity: interpolate(frame, [44, 48], [0, 1], clamp),
-        scale: interpolate(frame, [44, 56], [1.8, 1], out),
+        opacity: interpolate(frame, [22, 26], [0, 1], clamp),
+        scale: interpolate(frame, [22, 34], [1.8, 1], out),
       }}
     >
       {children}
@@ -457,7 +457,7 @@ const AnalystSceneInner = ({label, caption}: {readonly label: string; readonly c
   <>
     <AnalystArt />
     <PatternLabel>{label}</PatternLabel>
-    <Caption text={caption} from={0.1} to={1.4} top={1450} />
+    <Caption text={caption} from={0.05} to={2.7} top={1450} />
   </>
 );
 
@@ -485,7 +485,7 @@ const NightSceneInner = ({caption}: {readonly caption: string}) => (
   <>
     <NightArt />
     <Shade top={false} />
-    <Caption text={caption} from={0.1} to={1.8} top={1460} />
+    <Caption text={caption} from={0.0} to={3.1} top={1460} />
   </>
 );
 

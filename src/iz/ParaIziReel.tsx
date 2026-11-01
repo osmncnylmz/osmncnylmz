@@ -2,7 +2,8 @@ import {linearTiming, TransitionSeries} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
 import {wipe} from '@remotion/transitions/wipe';
-import {AbsoluteFill, Easing} from 'remotion';
+import {Audio} from '@remotion/media';
+import {AbsoluteFill, Easing, staticFile, Track} from 'remotion';
 import '../fonts';
 import {ProgressBar} from '../reel/ProgressBar';
 import {colors} from '../theme';
@@ -16,6 +17,25 @@ import {IlluAnalyst, IlluBills, IlluEnd, IlluHook, IlluLift, IlluNight, IlluStam
 const t = linearTiming({durationInFrames: 10, easing: Easing.bezier(0.65, 0, 0.35, 1)});
 
 const sceneStyle = {backgroundColor: colors.ink} as const;
+
+// Seslendirme: tek bir ElevenLabs kaydı (public/audio/para-izi/vo-full.mp3), sessizlik noktalarından
+// sahne başlarına bölünmüş. trimBefore = kayıttaki başlangıç karesi, from = videodaki başlangıç karesi.
+const vo = staticFile('audio/para-izi/vo-full.mp3');
+
+const Voiceover = () => (
+  <Track name="Seslendirme">
+    <Audio name="1 · Kanca" src={vo} from={0} trimBefore={0} durationInFrames={76} />
+    <Audio name="2 · İz bırakır" src={vo} from={76} trimBefore={86} durationInFrames={60} />
+    <Audio name="3 · Banknot" src={vo} from={150} trimBefore={156} durationInFrames={103} />
+    <Audio name="4 · 50 kilo" src={vo} from={253} trimBefore={268} durationInFrames={48} />
+    <Audio name="5 · Banka" src={vo} from={315} trimBefore={328} durationInFrames={66} />
+    <Audio name="6 · MASAK" src={vo} from={405} trimBefore={402} durationInFrames={70} />
+    <Audio name="7 · Azar azar" src={vo} from={495} trimBefore={481} durationInFrames={66} />
+    <Audio name="8 · Parçalama" src={vo} from={585} trimBefore={553} durationInFrames={84} />
+    <Audio name="9 · 3. gün" src={vo} from={669} trimBefore={648} durationInFrames={99} />
+    <Audio name="10 · Bölüm 2" src={vo} from={768} trimBefore={759} durationInFrames={132} />
+  </Track>
+);
 
 export const ParaIziReel = () => (
   <AbsoluteFill style={{backgroundColor: colors.ink}}>
@@ -39,7 +59,7 @@ export const ParaIziReel = () => (
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={t} />
       <TransitionSeries.Sequence name="4 · 50 kg" durationInFrames={85}>
-        <IlluLift name="Çanta" tag="50 KG" caption="Her biri ~1 gram. Toplam 50 kilo kâğıt." style={sceneStyle} />
+        <IlluLift name="Çanta" tag="50 KG" caption="Tam 50 kilo kâğıt." style={sceneStyle} />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={t} />
       <TransitionSeries.Sequence name="5 · Gişe" durationInFrames={100}>
@@ -48,7 +68,7 @@ export const ParaIziReel = () => (
           label="PROBLEM 2 · BANKA"
           who="GİŞE GÖREVLİSİ"
           question="Bu para nereden geldi?"
-          caption="Bankaya yatırmaya gittin."
+          caption="Bankaya gittin."
           style={sceneStyle}
         />
       </TransitionSeries.Sequence>
@@ -68,7 +88,7 @@ export const ParaIziReel = () => (
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({direction: 'from-bottom'})} timing={t} />
       <TransitionSeries.Sequence name="8 · Analist" durationInFrames={100}>
-        <IlluAnalyst name="Analist" label="PARÇALAMA" caption="Bu kalıbın bir adı var. Sistemler tam bunu arar." style={sceneStyle} />
+        <IlluAnalyst name="Analist" label="PARÇALAMA" caption="Bunun adı parçalama. Sistemler tam bunu arar." style={sceneStyle} />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={t} />
       <TransitionSeries.Sequence name="9 · Gece" durationInFrames={100}>
@@ -91,5 +111,6 @@ export const ParaIziReel = () => (
     </TransitionSeries>
     <Hud />
     <ProgressBar />
+    <Voiceover />
   </AbsoluteFill>
 );
