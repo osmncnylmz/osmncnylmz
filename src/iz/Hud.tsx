@@ -21,14 +21,26 @@ const Stat = ({label, value, color}: {readonly label: string; readonly value: st
   </div>
 );
 
-export const Hud = () => {
+type HudProps = {
+  /** Bankaya yatırılan tutarın [başlangıç, bitiş] saniyesi ve toplamı. Yoksa 0 kalır. */
+  readonly deposit?: readonly [number, number, number];
+  /** Şüphe sıçramaları: [saniye, yeni değer] listesi. */
+  readonly suspicion?: ReadonlyArray<readonly [number, number]>;
+  /** Göstergenin kaybolduğu saniye. */
+  readonly hideAt?: number;
+};
+
+export const Hud = ({deposit, suspicion: jumps = [], hideAt = 27.8}: HudProps) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = (sec: number) => sec * fps;
 
-  const banked = interpolate(frame, [s(19.5), s(21.5)], [0, 60000], clamp);
+  const banked = deposit ? interpolate(frame, [s(deposit[0]), s(deposit[1])], [0, deposit[2]], clamp) : 0;
   const cash = 10_000_000 - banked;
-  const suspicion = interpolate(frame, [s(16.6), s(17.3), s(22.8), s(23.5)], [0, 40, 40, 75], clamp);
+  let suspicion = 0;
+  for (const [at, value] of jumps) {
+    suspicion = interpolate(frame, [s(at), s(at + 0.7)], [suspicion, value], clamp);
+  }
 
   return (
     <div
@@ -39,7 +51,7 @@ export const Hud = () => {
         right: 60,
         display: 'flex',
         gap: 14,
-        opacity: interpolate(frame, [s(0.3), s(0.6), s(27.8), s(28.1)], [0, 1, 1, 0], clamp),
+        opacity: interpolate(frame, [s(0.3), s(0.6), s(hideAt), s(hideAt + 0.3)], [0, 1, 1, 0], clamp),
       }}
     >
       <Stat label="NAKİT" value={tl(cash)} color={colors.white} />

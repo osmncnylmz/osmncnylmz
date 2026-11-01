@@ -1,6 +1,7 @@
 import {Composition, Folder} from 'remotion';
 import {SqlReel} from './reel/SqlReel';
 import {SosyalMuhendislikReel} from './sosyal/SosyalMuhendislikReel';
+import {Gun1Reel} from './iz/Gun1Reel';
 import {ParaIziReel} from './iz/ParaIziReel';
 
 export const RemotionRoot: React.FC = () => {
@@ -26,6 +27,14 @@ export const RemotionRoot: React.FC = () => {
         id="ParaIzi"
         component={ParaIziReel}
         durationInFrames={975}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ParaIziGun1"
+        component={Gun1Reel}
+        durationInFrames={885}
         fps={30}
         width={1080}
         height={1920}

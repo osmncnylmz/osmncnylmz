@@ -428,10 +428,10 @@ const DayBadge = () => {
   );
 };
 
-const WalkSceneInner = ({caption}: {readonly caption: string}) => (
+const WalkSceneInner = ({caption, days = true}: {readonly caption: string; readonly days?: boolean}) => (
   <>
     <WalkArt />
-    <DayBadge />
+    {days ? <DayBadge /> : null}
     <Caption text={caption} from={0.05} to={2.1} top={560} />
   </>
 );
@@ -442,6 +442,7 @@ export const IlluWalk = Interactive.create({
   schema: {
     ...Interactive.backgroundSchema,
     caption: {type: 'string', default: '', description: 'Altyazı'},
+    days: {type: 'boolean', default: true, description: 'Gün rozeti'},
   },
 });
 

@@ -64,3 +64,14 @@ Metinler `src/iz/ParaIziReel.tsx` içinde. Sahne sürelerini değiştirirseniz `
 ```bash
 npx remotion render ParaIzi out/para-izi.mp4
 ```
+
+## ParaIziGun1 (29.5 sn, "Para İz Bırakır · Gün 1")
+
+`src/iz/Gun1Reel.tsx`: serinin ilk günü, tek başına izlenebilir bölüm. Hikâye saat saat ilerler (üstte `GÜN 1 · 08:00`
+çipi, `src/iz/DayClock.tsx`): sabah parayı sayar → öğlen galeride araba bakar → parayı bankaya sokmak zorunda →
+gişe "nereden geldi?" → MASAK bildirimi → gece: 10 milyon var, harcanan 0 → "Gün 2 yarın: yakalanır mı? EVET / HAYIR".
+Aynı çizimli sahneleri (`IllustratedScenes.tsx`) kullanır.
+
+```bash
+npx remotion render ParaIziGun1 out/para-izi-gun1.mp4
+```

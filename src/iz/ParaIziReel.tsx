@@ -115,7 +115,7 @@ export const ParaIziReel = () => (
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>
-    <Hud />
+    <Hud deposit={[19.5, 21.5, 60000]} suspicion={[[16.6, 40], [22.8, 75]]} hideAt={27.8} />
     <ProgressBar />
   </AbsoluteFill>
 );
