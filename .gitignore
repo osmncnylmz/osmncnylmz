@@ -6,3 +6,4 @@ dist
 # Render çıktıları Git'e girmez; yalnızca örnek test videosu hariç.
 out/*
 !out/test.mp4
+!out/sosyal-muhendislik.mp4

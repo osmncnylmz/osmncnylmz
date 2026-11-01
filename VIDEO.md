@@ -35,3 +35,13 @@ npm run lint                            # eslint + tsc
   sahneler toplamı − geçişler (5 × 12 kare). Değiştirirseniz `Root.tsx`'teki `durationInFrames`'i de güncelleyin.
 - **Yeni sahne:** Bir `<TransitionSeries.Transition>` + `<TransitionSeries.Sequence>` çifti ekleyin; `TipScene` yeniden kullanılabilir.
 - **Renkler:** `src/theme.ts`.
+
+## SosyalMuhendislik (18 sn, Instagram reel)
+
+`src/sosyal/SosyalMuhendislikReel.tsx` — kanca ("Hacker şifreni kırmaz. / Sana söyletir.") → sahte bildirim yemi →
+3 taktik (aciliyet, otorite, merak) → "Dur. Doğrula. Sonra tıkla." → takip çağrısı.
+Kullanıcı adını `FollowScene`'deki `handle` / `initials` prop'larından değiştirin.
+
+```bash
+npx remotion render SosyalMuhendislik out/sosyal-muhendislik.mp4
+```
